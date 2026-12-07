@@ -223,3 +223,11 @@ Outstanding submission items at audit time (before the requested commit/tag publ
 - Live CVAT and private real-demo sign-offs were not reverified; no CVAT writes were performed.
 
 Conclusion: core submitted pipeline reproduces successfully, but the hand-in is not complete. This audit does not certify every source-code path or visual annotation against ground truth.
+
+## QC form integration and repository rename (2026-12-07)
+
+- Copied `qc/qc_form.csv` unchanged into `submission/qc/qc_form.csv`: 54 unique clip/item rows, 34 pass, 2 n/a, 18 blank results for c2/c2r assigned to Quan.
+- Preserved reviewer evidence; documented stale c1 A7 overlap remarks and pending A8 permission confirmation. Visual A7 checks do not establish per-point accuracy.
+- Set after `review_complete=false` and regenerated `qc_summary.json`: Hold, counts unchanged. Updated README/report to distinguish this from the historical Release result.
+- `PYTHONUTF8=1 python -m pytest -q`: 84 passed, 1 skipped, 1 third-party warning. Offline rehearsal PASS; no live CVAT operation.
+- User confirmed LMS submission already done. Renamed GitHub repo as requested to `K5-L2A-Track2-DAY21-NguyenDuyKhanh-2A202603055-DMS`.
