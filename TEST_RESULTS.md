@@ -196,3 +196,30 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Submission audit (2026-12-07, local Windows Python 3.12.8)
+
+Audited commit: `f490d0f8efc890098607d85915922710b12e2966`; remote HEAD matched via `git ls-remote origin HEAD refs/tags/day21-submission`. No local or remote `day21-submission` tag found.
+
+| Check | Observed result |
+|---|---|
+| `python -m dms_lab preflight --cvat off` | 24 checks, 0 FAIL, 0 WARN |
+| `python -m pytest -q` with `PYTHONUTF8=1` | 84 passed, 1 skipped (live), 1 third-party deprecation warning |
+| `python -m pytest -q submission/bonus/tests` | 29 passed |
+| `python -m dms_lab demo rehearse --mode offline` | PASS; synthetic fixture only, not live verification |
+| Submission ZIP inventory | 6 before + 6 after + 2 overlap; annotations.xml only; no nonempty owner/assignee emails |
+| Normalize from submitted ZIPs using `--manifest submission/manifest` | before/after/overlap have 0 normalization issues; all five after CSVs match submitted normalized rows exactly |
+| Recomputed check | before 21 flags (0 blocker, 6 error, 15 review); after 7 (0 blocker, 0 error, 7 review); every before/after issue ID has a review-log entry |
+| Recomputed compare | event F1 1.0, state frame error rate 0, landmark errors 0/150, NME 0.0070922; JSON matches submission excluding reference/prediction paths |
+| Recomputed QC | Rework (batch) -> Release; JSON matches submission; relies on supplied reviewer counts and gates |
+
+Audit outputs: `work/audit-20261207/` (ignored). Initial sandbox pytest attempts hit Windows temp-directory PermissionError. Outside the sandbox, default cp1252 caused `test_report_html_escapes` to fail; the documented `PYTHONUTF8=1` setting resolved it without source changes.
+
+Outstanding submission items at audit time (before the requested commit/tag publication):
+- Required `submission/qc/qc_form.csv` is missing; reviewer must complete it from actual review evidence.
+- Submission tag was absent remotely and locally at audit time; the user subsequently requested publishing this snapshot as `day21-submission`. LMS submission was not verified.
+- Bonus independent c1 review remains unfinished according to report section 7; README also retains stale contribution TODOs.
+- Agreement is measured after adjudication; do not interpret perfect agreement as independent pre-adjudication accuracy.
+- Live CVAT and private real-demo sign-offs were not reverified; no CVAT writes were performed.
+
+Conclusion: core submitted pipeline reproduces successfully, but the hand-in is not complete. This audit does not certify every source-code path or visual annotation against ground truth.
