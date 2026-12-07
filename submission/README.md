@@ -57,12 +57,10 @@ Cập nhật sau khi đủ phiếu QC (23:45): 18 dòng c2/c2r do Quân (reviewe
 
 | Thành viên | Vai trò | Đóng góp |
 |---|---|---|
-| Khánh (A) | Lead, annotator c1 | Gán c1 (state + landmark), export và làm sạch ZIP c1, viết công cụ làm sạch ZIP, kiểm chéo export c3, review code Bonus B, được phân công rà độc lập Bonus B trên c2/c3 (chưa hoàn thành), gom bài, viết README và report. |
+| Khánh (A) | Lead, annotator c1 | Gán c1 (state + landmark), export và làm sạch ZIP c1, viết công cụ làm sạch ZIP, kiểm chéo export c3, review code Bonus B, rà độc lập Bonus B trên c2/c3 cùng An (0 FN, `bonus/results/team_after/`), gom bài, viết README và report. |
 | An (B) | Annotator c2, reviewer | Gán c2, review flag và điền `qc/review_log.csv`, phân xử bất đồng, điền phiếu QC. |
 | Loan (C) | Annotator c3, bonus | Gán c3 (state + landmark), export lại từ cấp Task, viết ca khó c3 (report §2.1), Bonus B Temporal (PR #1, commit `6ebded5`, đã merge; xem report §7). |
 | Quân (D) | Annotator độc lập c1-r2, data engineer | Gán độc lập c1 (`-r2`), gom 6 ZIP before/after và 2 ZIP overlap, chạy normalize/check/compare, điền `qc_input_*.yaml`; được phân công rà độc lập Bonus B trên c1 (chưa hoàn thành). |
-
-TODO: mỗi thành viên tự xác nhận dòng của mình trước khi nộp.
 
 ## Nội dung thư mục
 
