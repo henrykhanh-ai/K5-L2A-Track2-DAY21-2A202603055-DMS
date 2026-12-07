@@ -1,0 +1,1123 @@
+{
+  "scope": "SYNTHETIC seeded clips; not group data",
+  "clips": 200,
+  "seed": 21,
+  "sets": {
+    "dbl_gap_min=1": {
+      "injected_defects": 80,
+      "ambiguous_double_blinks": 196,
+      "rows": [
+        {
+          "gap_tol": 0,
+          "max_flicker": 1,
+          "assumption": "A",
+          "TP": 34,
+          "FP": 72,
+          "FN": 46,
+          "precision": 0.32075471698113206,
+          "recall": 0.425,
+          "f1": 0.3655913978494624,
+          "flags": 106,
+          "flags_per_100_clips": 53.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              34,
+              72
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 1,
+          "assumption": "B",
+          "TP": 104,
+          "FP": 2,
+          "FN": 172,
+          "precision": 0.9811320754716981,
+          "recall": 0.37681159420289856,
+          "f1": 0.5445026178010471,
+          "flags": 106,
+          "flags_per_100_clips": 53.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              104,
+              2
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 1,
+          "assumption": "C",
+          "TP": 34,
+          "FP": 2,
+          "FN": 46,
+          "precision": 0.9444444444444444,
+          "recall": 0.425,
+          "f1": 0.5862068965517241,
+          "flags": 106,
+          "flags_per_100_clips": 53.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              34,
+              2
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 2,
+          "assumption": "A",
+          "TP": 71,
+          "FP": 146,
+          "FN": 9,
+          "precision": 0.3271889400921659,
+          "recall": 0.8875,
+          "f1": 0.47811447811447816,
+          "flags": 217,
+          "flags_per_100_clips": 108.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              71,
+              146
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 2,
+          "assumption": "B",
+          "TP": 211,
+          "FP": 6,
+          "FN": 65,
+          "precision": 0.9723502304147466,
+          "recall": 0.7644927536231884,
+          "f1": 0.8559837728194726,
+          "flags": 217,
+          "flags_per_100_clips": 108.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              211,
+              6
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 2,
+          "assumption": "C",
+          "TP": 71,
+          "FP": 6,
+          "FN": 9,
+          "precision": 0.922077922077922,
+          "recall": 0.8875,
+          "f1": 0.9044585987261146,
+          "flags": 217,
+          "flags_per_100_clips": 108.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              71,
+              6
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 1,
+          "assumption": "A",
+          "TP": 36,
+          "FP": 70,
+          "FN": 44,
+          "precision": 0.33962264150943394,
+          "recall": 0.45,
+          "f1": 0.3870967741935484,
+          "flags": 106,
+          "flags_per_100_clips": 53.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              34,
+              37
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              33
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 1,
+          "assumption": "B",
+          "TP": 106,
+          "FP": 0,
+          "FN": 170,
+          "precision": 1.0,
+          "recall": 0.38405797101449274,
+          "f1": 0.5549738219895288,
+          "flags": 106,
+          "flags_per_100_clips": 53.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              71,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              35,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 1,
+          "assumption": "C",
+          "TP": 36,
+          "FP": 0,
+          "FN": 44,
+          "precision": 1.0,
+          "recall": 0.45,
+          "f1": 0.6206896551724138,
+          "flags": 106,
+          "flags_per_100_clips": 53.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              34,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 2,
+          "assumption": "A",
+          "TP": 73,
+          "FP": 144,
+          "FN": 7,
+          "precision": 0.33640552995391704,
+          "recall": 0.9125,
+          "f1": 0.4915824915824916,
+          "flags": 217,
+          "flags_per_100_clips": 108.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              71,
+              111
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              33
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 2,
+          "assumption": "B",
+          "TP": 213,
+          "FP": 4,
+          "FN": 63,
+          "precision": 0.9815668202764977,
+          "recall": 0.7717391304347826,
+          "f1": 0.8640973630831642,
+          "flags": 217,
+          "flags_per_100_clips": 108.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              178,
+              4
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              35,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 2,
+          "assumption": "C",
+          "TP": 73,
+          "FP": 4,
+          "FN": 7,
+          "precision": 0.948051948051948,
+          "recall": 0.9125,
+          "f1": 0.929936305732484,
+          "flags": 217,
+          "flags_per_100_clips": 108.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              71,
+              4
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 1,
+          "assumption": "A",
+          "TP": 39,
+          "FP": 109,
+          "FN": 41,
+          "precision": 0.2635135135135135,
+          "recall": 0.4875,
+          "f1": 0.34210526315789475,
+          "flags": 148,
+          "flags_per_100_clips": 74.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              73
+            ],
+            "X_STATE_FLICKER": [
+              34,
+              36
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 1,
+          "assumption": "B",
+          "TP": 148,
+          "FP": 0,
+          "FN": 128,
+          "precision": 1.0,
+          "recall": 0.5362318840579711,
+          "f1": 0.6981132075471698,
+          "flags": 148,
+          "flags_per_100_clips": 74.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              78,
+              0
+            ],
+            "X_STATE_FLICKER": [
+              70,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 1,
+          "assumption": "C",
+          "TP": 39,
+          "FP": 0,
+          "FN": 41,
+          "precision": 1.0,
+          "recall": 0.4875,
+          "f1": 0.6554621848739496,
+          "flags": 148,
+          "flags_per_100_clips": 74.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              0
+            ],
+            "X_STATE_FLICKER": [
+              34,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 2,
+          "assumption": "A",
+          "TP": 76,
+          "FP": 139,
+          "FN": 4,
+          "precision": 0.35348837209302325,
+          "recall": 0.95,
+          "f1": 0.5152542372881356,
+          "flags": 215,
+          "flags_per_100_clips": 107.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              73
+            ],
+            "X_STATE_FLICKER": [
+              71,
+              66
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 2,
+          "assumption": "B",
+          "TP": 215,
+          "FP": 0,
+          "FN": 61,
+          "precision": 1.0,
+          "recall": 0.7789855072463768,
+          "f1": 0.8757637474541751,
+          "flags": 215,
+          "flags_per_100_clips": 107.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              78,
+              0
+            ],
+            "X_STATE_FLICKER": [
+              137,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 2,
+          "assumption": "C",
+          "TP": 76,
+          "FP": 0,
+          "FN": 4,
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1": 0.9743589743589743,
+          "flags": 215,
+          "flags_per_100_clips": 107.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              0
+            ],
+            "X_STATE_FLICKER": [
+              71,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 1,
+          "assumption": "A",
+          "TP": 43,
+          "FP": 148,
+          "FN": 37,
+          "precision": 0.225130890052356,
+          "recall": 0.5375,
+          "f1": 0.3173431734317343,
+          "flags": 191,
+          "flags_per_100_clips": 95.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              9,
+              112
+            ],
+            "X_STATE_FLICKER": [
+              34,
+              36
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 1,
+          "assumption": "B",
+          "TP": 191,
+          "FP": 0,
+          "FN": 85,
+          "precision": 1.0,
+          "recall": 0.6920289855072463,
+          "f1": 0.8179871520342612,
+          "flags": 191,
+          "flags_per_100_clips": 95.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              121,
+              0
+            ],
+            "X_STATE_FLICKER": [
+              70,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 1,
+          "assumption": "C",
+          "TP": 43,
+          "FP": 0,
+          "FN": 37,
+          "precision": 1.0,
+          "recall": 0.5375,
+          "f1": 0.6991869918699186,
+          "flags": 191,
+          "flags_per_100_clips": 95.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              9,
+              0
+            ],
+            "X_STATE_FLICKER": [
+              34,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 2,
+          "assumption": "A",
+          "TP": 80,
+          "FP": 178,
+          "FN": 0,
+          "precision": 0.31007751937984496,
+          "recall": 1.0,
+          "f1": 0.47337278106508873,
+          "flags": 258,
+          "flags_per_100_clips": 129.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              9,
+              112
+            ],
+            "X_STATE_FLICKER": [
+              71,
+              66
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 2,
+          "assumption": "B",
+          "TP": 258,
+          "FP": 0,
+          "FN": 18,
+          "precision": 1.0,
+          "recall": 0.9347826086956522,
+          "f1": 0.9662921348314606,
+          "flags": 258,
+          "flags_per_100_clips": 129.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              121,
+              0
+            ],
+            "X_STATE_FLICKER": [
+              137,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 2,
+          "assumption": "C",
+          "TP": 80,
+          "FP": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "flags": 258,
+          "flags_per_100_clips": 129.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_EVENT_GAP_SPLIT": [
+              9,
+              0
+            ],
+            "X_STATE_FLICKER": [
+              71,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "dbl_gap_min=4": {
+      "injected_defects": 83,
+      "ambiguous_double_blinks": 0,
+      "rows": [
+        {
+          "gap_tol": 0,
+          "max_flicker": 1,
+          "assumption": "A",
+          "TP": 39,
+          "FP": 2,
+          "FN": 44,
+          "precision": 0.9512195121951219,
+          "recall": 0.46987951807228917,
+          "f1": 0.6290322580645161,
+          "flags": 41,
+          "flags_per_100_clips": 20.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              2
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 1,
+          "assumption": "B",
+          "TP": 39,
+          "FP": 2,
+          "FN": 44,
+          "precision": 0.9512195121951219,
+          "recall": 0.46987951807228917,
+          "f1": 0.6290322580645161,
+          "flags": 41,
+          "flags_per_100_clips": 20.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              2
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 1,
+          "assumption": "C",
+          "TP": 39,
+          "FP": 2,
+          "FN": 44,
+          "precision": 0.9512195121951219,
+          "recall": 0.46987951807228917,
+          "f1": 0.6290322580645161,
+          "flags": 41,
+          "flags_per_100_clips": 20.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              2
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 2,
+          "assumption": "A",
+          "TP": 75,
+          "FP": 5,
+          "FN": 8,
+          "precision": 0.9375,
+          "recall": 0.9036144578313253,
+          "f1": 0.920245398773006,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              5
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 2,
+          "assumption": "B",
+          "TP": 75,
+          "FP": 5,
+          "FN": 8,
+          "precision": 0.9375,
+          "recall": 0.9036144578313253,
+          "f1": 0.920245398773006,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              5
+            ]
+          }
+        },
+        {
+          "gap_tol": 0,
+          "max_flicker": 2,
+          "assumption": "C",
+          "TP": 75,
+          "FP": 5,
+          "FN": 8,
+          "precision": 0.9375,
+          "recall": 0.9036144578313253,
+          "f1": 0.920245398773006,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              5
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 1,
+          "assumption": "A",
+          "TP": 41,
+          "FP": 0,
+          "FN": 42,
+          "precision": 1.0,
+          "recall": 0.4939759036144578,
+          "f1": 0.6612903225806451,
+          "flags": 41,
+          "flags_per_100_clips": 20.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 1,
+          "assumption": "B",
+          "TP": 41,
+          "FP": 0,
+          "FN": 42,
+          "precision": 1.0,
+          "recall": 0.4939759036144578,
+          "f1": 0.6612903225806451,
+          "flags": 41,
+          "flags_per_100_clips": 20.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 1,
+          "assumption": "C",
+          "TP": 41,
+          "FP": 0,
+          "FN": 42,
+          "precision": 1.0,
+          "recall": 0.4939759036144578,
+          "f1": 0.6612903225806451,
+          "flags": 41,
+          "flags_per_100_clips": 20.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 2,
+          "assumption": "A",
+          "TP": 77,
+          "FP": 3,
+          "FN": 6,
+          "precision": 0.9625,
+          "recall": 0.927710843373494,
+          "f1": 0.9447852760736196,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              3
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 2,
+          "assumption": "B",
+          "TP": 77,
+          "FP": 3,
+          "FN": 6,
+          "precision": 0.9625,
+          "recall": 0.927710843373494,
+          "f1": 0.9447852760736196,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              3
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 1,
+          "max_flicker": 2,
+          "assumption": "C",
+          "TP": 77,
+          "FP": 3,
+          "FN": 6,
+          "precision": 0.9625,
+          "recall": 0.927710843373494,
+          "f1": 0.9447852760736196,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              3
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 1,
+          "assumption": "A",
+          "TP": 44,
+          "FP": 0,
+          "FN": 39,
+          "precision": 1.0,
+          "recall": 0.5301204819277109,
+          "f1": 0.6929133858267718,
+          "flags": 44,
+          "flags_per_100_clips": 22.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 1,
+          "assumption": "B",
+          "TP": 44,
+          "FP": 0,
+          "FN": 39,
+          "precision": 1.0,
+          "recall": 0.5301204819277109,
+          "f1": 0.6929133858267718,
+          "flags": 44,
+          "flags_per_100_clips": 22.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 1,
+          "assumption": "C",
+          "TP": 44,
+          "FP": 0,
+          "FN": 39,
+          "precision": 1.0,
+          "recall": 0.5301204819277109,
+          "f1": 0.6929133858267718,
+          "flags": 44,
+          "flags_per_100_clips": 22.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 2,
+          "assumption": "A",
+          "TP": 80,
+          "FP": 0,
+          "FN": 3,
+          "precision": 1.0,
+          "recall": 0.963855421686747,
+          "f1": 0.9815950920245399,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 2,
+          "assumption": "B",
+          "TP": 80,
+          "FP": 0,
+          "FN": 3,
+          "precision": 1.0,
+          "recall": 0.963855421686747,
+          "f1": 0.9815950920245399,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 2,
+          "max_flicker": 2,
+          "assumption": "C",
+          "TP": 80,
+          "FP": 0,
+          "FN": 3,
+          "precision": 1.0,
+          "recall": 0.963855421686747,
+          "f1": 0.9815950920245399,
+          "flags": 80,
+          "flags_per_100_clips": 40.0,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 1,
+          "assumption": "A",
+          "TP": 47,
+          "FP": 0,
+          "FN": 36,
+          "precision": 1.0,
+          "recall": 0.5662650602409639,
+          "f1": 0.7230769230769232,
+          "flags": 47,
+          "flags_per_100_clips": 23.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              8,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 1,
+          "assumption": "B",
+          "TP": 47,
+          "FP": 0,
+          "FN": 36,
+          "precision": 1.0,
+          "recall": 0.5662650602409639,
+          "f1": 0.7230769230769232,
+          "flags": 47,
+          "flags_per_100_clips": 23.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              8,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 1,
+          "assumption": "C",
+          "TP": 47,
+          "FP": 0,
+          "FN": 36,
+          "precision": 1.0,
+          "recall": 0.5662650602409639,
+          "f1": 0.7230769230769232,
+          "flags": 47,
+          "flags_per_100_clips": 23.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              39,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              8,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 2,
+          "assumption": "A",
+          "TP": 83,
+          "FP": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "flags": 83,
+          "flags_per_100_clips": 41.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              8,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 2,
+          "assumption": "B",
+          "TP": 83,
+          "FP": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "flags": 83,
+          "flags_per_100_clips": 41.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              8,
+              0
+            ]
+          }
+        },
+        {
+          "gap_tol": 3,
+          "max_flicker": 2,
+          "assumption": "C",
+          "TP": 83,
+          "FP": 0,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "flags": 83,
+          "flags_per_100_clips": 41.5,
+          "overlapping_flag_pairs": 0,
+          "by_rule_TP_FP": {
+            "X_STATE_FLICKER": [
+              75,
+              0
+            ],
+            "X_EVENT_GAP_SPLIT": [
+              8,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3792 @@
+{
+  "metrics": {
+    "scope": "SYNTHETIC label-level cases; not group data",
+    "cases": 221,
+    "stress_clips": 200,
+    "dbl_gap_min": 4,
+    "seed": 21,
+    "overall": {
+      "TP": 93,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "by_rule": {
+      "X_EVENT_GAP_SPLIT": {
+        "TP": 13,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "X_STATE_FLICKER": {
+        "TP": 80,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "baseline_detects_expected_intervals": "3/93"
+  },
+  "cases": [
+    {
+      "case": "P1_split_2frame_half",
+      "note": "15+2 half+14: pieces 15,14 <16 but merged 31>=16 (baseline silent)",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          60
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          60
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P2_split_1frame_open",
+      "note": "15 + 1 open + 25: first piece 15 fails, merged 41",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          70
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          70
+        ]
+      ],
+      "baseline_flags": [
+        [
+          "EVENT_STATE_CONFLICT",
+          "eyes_closed_event",
+          46,
+          70
+        ]
+      ],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P3_split_gap_equals_tol",
+      "note": "15 + 3 + 15 = 33 merged, gap == tolerance 3",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          62
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          62
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P4_flicker_mouth",
+      "note": "closed x2 talk closed: 2-frame jump",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          40,
+          41
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          40,
+          41
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P5_flicker_gaze_1frame",
+      "note": "road mirror road: 1 frame",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "gaze",
+          50,
+          50
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "gaze",
+          50,
+          50
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P6_flicker_head",
+      "note": "front left front",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "head",
+          70,
+          71
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "head",
+          70,
+          71
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P7_yawn_split_1frame",
+      "note": "29+1+26 yawn: pieces 29 and 26 < 30, merged 56 >= 30; flicker suppressed (already explained by split)",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "yawn_event",
+          20,
+          75
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "yawn_event",
+          20,
+          75
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P8_phone_split_2frame",
+      "note": "31 piece is effective, 8 piece is not; merged 41",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "phone_event",
+          10,
+          50
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "phone_event",
+          10,
+          50
+        ]
+      ],
+      "baseline_flags": [
+        [
+          "EVENT_STATE_CONFLICT",
+          "phone_event",
+          10,
+          40
+        ]
+      ],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N1_blink_4frame",
+      "note": "4-frame blink, both sides open: >=3 frames is not a flicker (§4.2 example)",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N2_valid_event_16",
+      "note": "16 closed frames, event true: valid",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N3_gap_longer_than_tol",
+      "note": "gap 5 > tol 3: real interruption, not flagged",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N4_gap_is_unknown",
+      "note": "gap frames unknown/blur: guideline forbids bridging across unknown",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N5_gap_is_outside",
+      "note": "gap frames outside: never bridged",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P9_bridged_event_state_flicker",
+      "note": "event=true across a 2-frame half gap: no GAP_SPLIT (baseline EVENT_STATE_CONFLICT owns the event side), the state flicker itself is still reported",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "eye",
+          45,
+          46
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "eye",
+          45,
+          46
+        ]
+      ],
+      "baseline_flags": [
+        [
+          "EVENT_STATE_CONFLICT",
+          "eyes_closed_event",
+          45,
+          46
+        ]
+      ],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P10_both_pieces_valid_flicker_only",
+      "note": "21+2+23: each piece meets >0.5 s so no GAP_SPLIT; the 2-frame half is still a state flicker",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "eye",
+          51,
+          52
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "eye",
+          51,
+          52
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N8_clip_start_not_sandwiched",
+      "note": "value change at clip start has no left neighbour",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N9_clip_end_not_sandwiched",
+      "note": "value change at clip end has no right neighbour",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N10_flicker_into_unknown",
+      "note": "unknown with a reason is not a definite jump",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N11_run_of_4",
+      "note": "4 frames >= MAX_FLICKER+1: plausible real action",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N12_followed_by_outside",
+      "note": "right neighbour is outside -> not sandwiched",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N13_changes_into_other_value",
+      "note": "closed talk yawn closed: neighbours differ across the run; run is 'talk' 1 frame then 'yawn' 1 frame; sandwich needs the SAME value both sides of one run",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S000_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          131,
+          131
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          131,
+          131
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S001_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          59,
+          60
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          59,
+          60
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S002_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S003_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S004_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S005_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S006_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          63,
+          64
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          63,
+          64
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S007_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S008_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S009_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S010_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S011_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S012_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S013_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          74,
+          74
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          74,
+          74
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S014_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S015_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S016_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          51,
+          52
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          51,
+          52
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S017_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S018_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          17,
+          18
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          17,
+          18
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S019_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S020_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          31,
+          31
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          31,
+          31
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S021_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S022_split",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          53,
+          76
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          40,
+          76
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S023_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          9,
+          9
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          9,
+          9
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S024_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S025_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S026_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S027_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          25,
+          26
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          25,
+          26
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S028_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          90,
+          91
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          90,
+          91
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S029_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S030_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S031_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          97,
+          97
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          97,
+          97
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S032_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          73,
+          74
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          73,
+          74
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S033_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S034_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          103,
+          104
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          103,
+          104
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S035_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          20,
+          20
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          20,
+          20
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S036_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          95,
+          96
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          95,
+          96
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S037_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S038_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          110,
+          110
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          110,
+          110
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S039_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S040_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S041_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          37,
+          38
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          37,
+          38
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S042_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S043_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S044_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          67,
+          68
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          67,
+          68
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S045_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          102,
+          103
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          102,
+          103
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S046_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S047_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          124,
+          125
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          124,
+          125
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S048_split",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          75,
+          103
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          42,
+          103
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S049_split",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          61,
+          86
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          61,
+          86
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S050_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S051_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S052_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          104,
+          105
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          104,
+          105
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S053_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S054_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S055_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S056_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          38,
+          39
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          38,
+          39
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S057_split",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          66,
+          95
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          54,
+          95
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S058_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S059_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S060_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          79,
+          79
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          79,
+          79
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S061_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          115,
+          116
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          115,
+          116
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S062_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S063_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          97,
+          98
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          97,
+          98
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S064_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S065_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S066_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          28,
+          28
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          28,
+          28
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S067_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S068_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S069_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          44,
+          44
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          44,
+          44
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S070_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          22,
+          22
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          22,
+          22
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S071_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          134,
+          135
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          134,
+          135
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S072_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S073_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S074_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S075_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          83,
+          84
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          83,
+          84
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S076_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S077_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S078_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S079_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S080_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          118,
+          119
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          118,
+          119
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S081_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S082_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          33,
+          34
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          33,
+          34
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S083_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S084_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S085_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S086_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          6,
+          6
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          6,
+          6
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S087_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S088_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S089_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          59,
+          59
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          59,
+          59
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S090_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S091_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          65,
+          66
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          65,
+          66
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S092_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S093_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          133,
+          134
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          133,
+          134
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S094_split",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          86,
+          106
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          86,
+          106
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S095_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          108,
+          108
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          108,
+          108
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S096_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S097_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S098_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          6,
+          6
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          6,
+          6
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S099_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          50,
+          51
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          50,
+          51
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S100_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S101_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S102_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S103_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          83,
+          83
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          83,
+          83
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S104_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S105_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S106_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          135,
+          136
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          135,
+          136
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S107_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S108_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S109_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S110_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S111_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S112_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          80,
+          80
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          80,
+          80
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S113_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          135,
+          135
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          135,
+          135
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S114_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          84,
+          84
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          84,
+          84
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S115_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S116_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          29,
+          30
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          29,
+          30
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S117_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S118_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S119_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S120_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S121_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S122_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S123_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          73,
+          73
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          73,
+          73
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S124_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S125_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S126_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          134,
+          134
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          134,
+          134
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S127_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S128_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S129_split",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          73,
+          91
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          59,
+          91
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S130_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S131_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          82,
+          82
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          82,
+          82
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S132_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          127,
+          127
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          127,
+          127
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S133_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S134_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S135_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S136_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S137_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S138_split",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          61,
+          86
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          61,
+          86
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S139_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S140_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          90,
+          90
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          90,
+          90
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S141_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          32,
+          32
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          32,
+          32
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S142_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          81,
+          82
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          81,
+          82
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S143_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S144_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S145_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S146_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S147_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          76,
+          76
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          76,
+          76
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S148_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S149_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S150_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          5,
+          5
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          5,
+          5
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S151_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S152_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          5,
+          5
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          5,
+          5
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S153_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S154_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S155_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          127,
+          127
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          127,
+          127
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S156_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S157_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          31,
+          32
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          31,
+          32
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S158_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S159_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          56,
+          57
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          56,
+          57
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S160_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          50,
+          50
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          50,
+          50
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S161_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          18,
+          18
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          18,
+          18
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S162_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S163_split",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          77,
+          106
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          68,
+          106
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S164_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S165_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S166_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S167_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S168_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S169_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S170_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S171_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S172_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          107,
+          108
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          107,
+          108
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S173_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          85,
+          86
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          85,
+          86
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S174_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          135,
+          135
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          135,
+          135
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S175_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          65,
+          65
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          65,
+          65
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S176_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S177_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S178_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          128,
+          128
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          128,
+          128
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S179_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S180_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S181_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          86,
+          86
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          86,
+          86
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S182_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          129,
+          130
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          129,
+          130
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S183_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S184_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          71,
+          71
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          71,
+          71
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S185_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S186_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S187_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S188_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S189_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S190_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S191_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S192_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          53,
+          54
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          53,
+          54
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S193_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          40,
+          41
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          40,
+          41
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S194_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          49,
+          50
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          49,
+          50
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S195_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          41,
+          41
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          41,
+          41
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S196_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          102,
+          102
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          102,
+          102
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S197_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          134,
+          135
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          134,
+          135
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S198_none",
+      "note": "seeded stress",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "S199_flicker",
+      "note": "seeded stress",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          56,
+          56
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          56,
+          56
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    }
+  ]
+}
