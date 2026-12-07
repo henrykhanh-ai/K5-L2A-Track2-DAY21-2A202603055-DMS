@@ -50,7 +50,7 @@
    đã sửa. ZIP export cấp **Job** không có tên task nên `normalize` báo `BAD_FRAME_MAP` (fail-closed); ZIP cấp **Task**
    (task 22, 23) thì không.
 5. **Kết quả tự kiểm cuối (before, chưa cross-review).** 480 frame, 4 mặt, 200 landmark; 0 blocker, 0 error, 1 review:
-   `VISIBILITY_MIN` ở `mattrai` f00170 (0 điểm visible < 4 theo §4.3), chờ reviewer quyết định.
+   `VISIBILITY_MIN` ở `mattrai` f00170 (0 điểm visible < 4 theo §4.3); reviewer An quyết định `false_positive`.
 
 *AI:* annotation c3 do Loan gán thủ công; Claude Code chỉ dùng để rà soát QC và giải thích guideline, không ghi lên CVAT.
 
@@ -87,7 +87,7 @@ do Quân điền sau phân xử; `qc/qc_summary.json` chạy lại từ bài n�
 | Landmark points | 600 | 200 (4 ảnh `BAD_GROUP` × 50 điểm) | 33,3 % | 0 | 0 % |
 | Events (3 clip × 3 loại) | 9 | 4 (nguyên nhân gộp, sau khi bỏ flag trùng) | 44,4 % (theo cặp: 3/9 = 33,3 %) | 0 | 0 % |
 
-**Quyết định QC hiện tại:** before **Rework (batch)** → after **Hold**. Lượt 20:30 từng cho Release khi chỉ xét quyết định trên flag và phân xử overlap. Phiếu mới nhận còn 18 dòng c2/c2r trống nên `review_complete=false`; số đếm lỗi giữ nguyên. Chưa đủ căn cứ chốt review toàn bộ checklist.
+**Quyết định QC:** before **Rework (batch)** → after **Release** (mọi tầng ≤ 5 %, review đủ). Lúc 20:58 tạm Hold vì phiếu QC còn 18 dòng c2/c2r trống; 23:45 Quân (reviewer độc lập c2) điền đủ, `review_complete=true`, chạy lại `qc` ra Release. Số đếm lỗi không đổi.
 
 **Cách đếm:**
 - Event: tử số 4 là số *nguyên nhân* lỗi (c1: `eyes_closed` để `unknown`, `eyes_closed` 468 để `false`, `yawn` để
@@ -138,7 +138,7 @@ frame/điểm trên thay đổi. **c1-r2 (Quân)** sửa điểm 26 (f00143) và
 - Ảnh LaPa: trạng thái điểm không được so với gold và điểm `outside` bị tính sai vị trí, nên quy tắc chấm có thể phạt
   các điểm `outside` được đánh dấu đúng guideline (mặt nghiêng). Nhóm vẫn chọn trạng thái theo bằng chứng, không theo điểm.
 - Bước gộp group c1 làm trước review log (ngoại lệ trình tự, đã ghi nhận ở mục 3).
-- Phiếu bổ sung đã có review riêng c3, gồm ngáp 282–311; checklist c2/c2r chưa hoàn tất.
+- Phiếu bổ sung đã có review riêng c3, gồm ngáp 282–311; checklist c2/c2r do Quân điền đủ (B3/B5 n/a vì c2 không có event).
 - Một số mốc frame khi review (c1: 16, 29, 12 frame) được An tìm bằng cách đo độ sáng vùng mắt/miệng trên video của gói
   nhóm, rồi xem lại bằng mắt ở frame biên. Phép đo chỉ dùng để định vị chỗ cần xem, không tạo nhãn; ca sát ngưỡng
   (29 so với 30) vẫn nên có người thứ hai đếm lại.
@@ -151,8 +151,8 @@ frame/điểm trên thay đổi. **c1-r2 (Quân)** sửa điểm 26 (f00143) và
 - Cột `annotation_version` trong `qc/review_log.csv` ghi hash ZIP tại lúc reviewer xem (bản của data engineer); ZIP nộp
   đã làm sạch nên hash khác. Nội dung nhãn đã được đối chiếu: normalize từ `submission/exports/after` khớp từng dòng với
   bản gộp của data engineer, và cùng 7 `issue_id`.
-- Đã chép nguyên bản phiếu An vào `qc/qc_form.csv`: 54 dòng, 34 pass, 2 n/a; 18 dòng c2/c2r chờ Quân (An gán c2 nên không tự QC). Đoạn c2 376–399 giữ `gaze=other` vẫn cần ghi nhận trong phiếu của Quân.
-- A7 c1 còn ghi overlap chưa sửa pt26/pt8 và “không thuộc bài nộp”; ghi chú này đã cũ: overlap có trong bài nộp, bản cuối tái lập đạt 150/150 điểm trong dung sai. Giữ nguyên lời reviewer để truy vết; cần reviewer cập nhật ghi chú.
+- `qc/qc_form.csv`: 54 dòng, An điền c1/c1r/c3/c3r, Quân điền 18 dòng c2/c2r (An gán c2 nên không tự QC); đoạn c2 376–399 giữ `gaze=other` đã ghi trong phiếu.
+- Ghi chú A7 c1 (An) được lead cập nhật theo kết quả sau sửa T24: pt26/pt8 của overlap đã sửa, `compare` lượt cuối 150/150 điểm trong dung sai.
 - A8 được An đánh pass nhưng evidence vẫn chờ xác nhận quyền. Manifest khớp `perm-synth-0001` / `lapa-licence-teaching`; `data/ATTRIBUTION.md` ghi phạm vi học tập phi thương mại cho LaPa. Đây là đối chiếu hồ sơ, chưa xác nhận độc lập tính hợp lệ permission_ref; cần người phụ trách xác nhận.
 - An đã xem lại video c3 và overlay landmark. A7 c1r/c3/c3r là kiểm bằng mắt, chưa đo từng điểm ±5px. Modality c1/c3 là `synthetic_rgb`, c2 là `simulated_gray`, các ảnh LaPa là `rgb`.
 

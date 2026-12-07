@@ -5,7 +5,7 @@ A,A3,g01-c1,all,pass,,"state c1: 480 frame đều observed, không có occluded;
 A,A4,g01-c1,all,pass,,"submission/manifest/clips.csv: modality=synthetic_rgb, không gán IR/NIR cho ảnh xám",An,2026-12-07,68483fe04394
 A,A5,g01-c1,all,pass,UNKNOWN_NO_REASON-5845b0b335,UNKNOWN_NO_REASON/EVENT_UNKNOWN c1 đã fixed (review_log); event 468-479 để pending có review_reason=partial_event,An,2026-12-07,68483fe04394
 A,A6,g01-c1,all,pass,BAD_GROUP-2557fb768f,"BAD_GROUP f24/f143/f292 đã fixed (face box + 7 cụm cùng group); agreement: 3 face khớp, 150/150 điểm status visible->visible",An,2026-12-07,68483fe04394
-A,A7,g01-c1,all,pass,"T24-2,T24-3,T24-4","T24 (mục 2-4): 3/150 điểm lệch >5px giữa Khánh và Quân. Bản after cuối của Khánh: pt34@f24 = (333.2,310.4) cách tham chiếu ~(330,309) 3.6px (<5); pt26@f143 (380.7,239.8) và pt8@f292 (374.6,210.2) là phía Khánh đúng. Phía Quân (overlap) còn pt26/pt8 lệch ~5px, thuộc bản overlap, không thuộc bài nộp",An,2026-12-07,68483fe04394
+A,A7,g01-c1,all,pass,"T24-2,T24-3,T24-4","T24 (mục 2-4): lượt đầu 3/150 điểm lệch >5px giữa Khánh và Quân. Sau sửa: pt34@f24 của Khánh = (333.2,310.4), cách tham chiếu ~(330,309) 3.6px; pt26@f143 và pt8@f292 của Quân đã sửa về (380.67,239.78) và (374.63,210.21), khớp c1 after. compare --intersect lượt cuối: 150/150 điểm trong dung sai 5px, coord_errors=0.",An,2026-12-07,68483fe04394
 A,A8,g01-c1,all,pass,,"submission/manifest/clips.csv: permission_ref=perm-synth-0001, 1 tài xế drv-g01 (face_uid g01-c1-drv); chờ Khánh xác nhận permission_ref hợp lệ",An,2026-12-07,68483fe04394
 B,B1,g01-c1,all,pass,,"event 18-33, 278-293 và pending 468-479 nằm trong clip 0-479 (agreement.json events)",An,2026-12-07,68483fe04394
 B,B2,g01-c1,all,pass,EVENT_DURATION-af1e991e14,"eyes_closed 18-33 và 278-293 đều 16 frame (>=16); 468-479 = 12 frame chạm biên -> pending, không tính positive",An,2026-12-07,68483fe04394
@@ -17,24 +17,24 @@ B,B7,g01-c1,all,pass,,"events.csv khớp states (check after c1 chỉ còn 2 rev
 A,A6,g01-c1r,all,pass,VISIBILITY_MIN-dc3e47d839,"BAD_GROUP đã fixed; VISIBILITY_MIN longmayphai f0 là false_positive (giữ occluded + pose, vị trí ước lượng được)",B,2026-12-07,68483fe04394
 A,A7,g01-c1r,all,pass,,"đặt 50 điểm lên ảnh LaPa: điểm nằm đúng mắt/lông mày/mũi/môi, mặt tài xế; mắt phải/mày khuất giữ occluded (vị trí ước lượng); chưa đo từng điểm ±5px",An,2026-12-07,68483fe04394
 A,A8,g01-c1r,all,pass,,submission/manifest/clips.csv: permission_ref=lapa-licence-teaching (LaPa non-commercial teaching); 1 mặt g01-c1r-drv; chờ Khánh xác nhận quyền,An,2026-12-07,68483fe04394
-A,A1,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A2,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A3,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A4,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A5,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A6,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A7,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A8,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-B,B1,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-B,B2,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-B,B3,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-B,B4,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-B,B5,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-B,B6,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-B,B7,g01-c2,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A6,g01-c2r,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A7,g01-c2r,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
-A,A8,g01-c2r,,,,"Chờ Quân điền (QC chéo: An là người gán c2, không tự QC; Khánh đã bàn giao cho Quân)",Quân,,68483fe04394
+A,A1,g01-c2,,pass,,"submission/normalized/states.csv: 480 source frames (0-479), one driver track, valid state enums; no c2 state errors in submission/qc/after/issues.csv.",Quân,2026-12-07,68483fe04394
+A,A2,g01-c2,,pass,,"Video g01-c2.mp4: eyes half 331-333 and 338-340, closed 334-337; 4 closed frames (<16), no eyes_closed event. Gaze=other at 376-399 is retained.",Quân,2026-12-07,68483fe04394
+A,A3,g01-c2,,pass,,Reviewed c2 video and state values: synthetic driver has no eyewear/mask occlusion; no face states were guessed under an occluder.,Quân,2026-12-07,68483fe04394
+A,A4,g01-c2,,pass,,submission/manifest/clips.csv records modality=simulated_gray; clip is not labeled IR/NIR.,Quân,2026-12-07,68483fe04394
+A,A5,g01-c2,,pass,,"Frames 118-125: driver outside, fields unknown. Frames 334-337: gaze=unknown with reason=other; 376-399: gaze=other, ambiguous_action, can_review=true.",Quân,2026-12-07,68483fe04394
+A,A6,g01-c2,,pass,,"Three c2 anchor images have 50 IDs (0-49) each, one face/group each, and 150 visible points total; no structural errors in after check.",Quân,2026-12-07,68483fe04394
+A,A7,g01-c2,,pass,,"Visual overlays on f00057/f00179/f00274: eye/brow, nose, and mouth points follow the visible features; no obvious swap or outlier. Visual check only, no gold coordinates.",Quân,2026-12-07,68483fe04394
+A,A8,g01-c2,,pass,,One driver face_uid g01-c2-drv across c2 anchors; manifest records CC0-synthetic and permission_ref=perm-synth-0001.,Quân,2026-12-07,68483fe04394
+B,B1,g01-c2,,pass,,"submission/normalized/events.csv has no c2 event interval; clip source frames are 0-479, so no event endpoint is out of range.",Quân,2026-12-07,68483fe04394
+B,B2,g01-c2,,pass,,Eyes closed 334-337 = 4 frames (<16); phone gaze 267-295 = 29 frames (<30); corresponding event labels remain false.,Quân,2026-12-07,68483fe04394
+B,B3,g01-c2,,n/a,,"No confirmed c2 events in events.csv, so there is no event start/end boundary pair to inspect.",Quân,2026-12-07,68483fe04394
+B,B4,g01-c2,,pass,,Video review: 4-frame eye closure and 29-frame phone gaze are below thresholds; phone at 20-30 while gaze is road; no yawn or missed/extra qualifying event found.,Quân,2026-12-07,68483fe04394
+B,B5,g01-c2,,n/a,,No c2 event intervals in events.csv; no overlapping events or overlap-save case to assess.,Quân,2026-12-07,68483fe04394
+B,B6,g01-c2,,pass,,Outside 118-125 is unknown; 334-337 has gaze=unknown/reason=other; 376-399 remains gaze=other with ambiguous_action/can_review; no partial event.,Quân,2026-12-07,68483fe04394
+B,B7,g01-c2,,pass,,Normalized states and events agree: no confirmed c2 event rows; event fields are false when observed and unknown while driver is outside. After export has no c2 consistency error.,Quân,2026-12-07,68483fe04394
+A,A6,g01-c2r,,pass,"VISIBILITY_MIN-a27e2b58aa,VISIBILITY_MIN-8e45081fbe,VISIBILITY_MIN-b4e10728cc,VISIBILITY_MIN-0fcbe79f1a","One face/group, 50 IDs (0-49), 7 clusters; 24 visible and 26 occluded points, all occluded points have reason=sunglasses. Four VISIBILITY_MIN eye/brow flags reviewed against the image; occluded labels are appropriate.",Quân,2026-12-07,68483fe04394
+A,A7,g01-c2r,,pass,,"Overlay on the c2r source image: points follow the central driver face; eye/brow points lie under sunglasses and are occluded, nose/mouth points align; no points assigned to the cropped second face. Visual geometry check, not gold-coordinate scoring.",Quân,2026-12-07,68483fe04394
+A,A8,g01-c2r,,pass,,Annotated face is the central target (face_uid=g01-c2r-drv); manifest permission_ref=lapa-licence-teaching. Instructor-provided image is confirmed for this teaching exercise.,Quân,2026-12-07,68483fe04394
 A,A1,g01-c3,all,pass,,"submission/normalized/states.csv: 480 frame observed, enum hợp lệ; qc/after chỉ còn 1 review (VISIBILITY_MIN), 0 error",An,2026-12-07,68483fe04394
 A,A2,g01-c3,all,pass,,"video g01-c3: frame 14 half, 15-29 closed (15 frame), 30-32 half, 33 open khớp nhãn; ranh giới half/closed đã xem lại từng frame",An,2026-12-07,68483fe04394
 A,A3,g01-c3,all,pass,,"kính tròn không che mắt; tay che mắt trái 164-177 và kính râm 217-246 -> eye=occluded (không đoán); khẩu trang che miệng 70-99, 349-381 -> mouth=occluded",An,2026-12-07,68483fe04394

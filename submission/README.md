@@ -1,6 +1,6 @@
 # Day 21 · DMS — Nhóm g01 (K5-L2A)
 
-> **Cập nhật 2026-12-07.** Đủ 6 ZIP before, 6 ZIP after, 2 ZIP overlap. Đã nhận phiếu QC 54 dòng: 34 pass, 2 n/a; 18 dòng c2/c2r chờ Quân. QC hiện tại: Hold.
+> **Cập nhật 2026-12-07 23:45.** Đủ 6 ZIP before, 6 ZIP after, 2 ZIP overlap. Phiếu QC đủ 54/54 dòng (pass hoặc n/a). QC: before Rework (batch) → after Release.
 
 Repo nộp: `henrykhanh-ai/K5-L2A-Track2-DAY21-NguyenDuyKhanh-2A202603055-DMS`, tag `day21-submission`.
 
@@ -51,7 +51,7 @@ python -m dms_lab qc --input submission/qc/qc_input_after.yaml --before submissi
 Đã chạy lại đúng các lệnh trên từ gốc repo (dữ liệu trong `submission/`) lúc 20:30 (`dms_lab` 1.1.0): before 21 flag, after 7 flag, `agreement.json`
 và `qc_summary.json` khớp từng giá trị với bản của data engineer (chỉ khác đường dẫn `reference`/`prediction`).
 
-Cập nhật sau khi nhận phiếu QC: `review_complete=false`, quyết định hiện tại là Hold vì 18 mục c2/c2r chưa có kết quả. Số liệu normalized và agreement không đổi. A8 còn chờ xác nhận quyền; A7 c1 có ghi chú overlap đã cũ, xem hạn chế trong report.
+Cập nhật sau khi đủ phiếu QC (23:45): 18 dòng c2/c2r do Quân (reviewer độc lập) điền, ghi chú A7 c1 cập nhật sau sửa T24; `review_complete=true`, chạy lại `qc`: after **Release**. Annotation không đổi nên normalized, check và agreement giữ nguyên. A8: xem hạn chế trong report.
 
 ## Thành viên và đóng góp
 
@@ -74,8 +74,8 @@ TODO: mỗi thành viên tự xác nhận dòng của mình trước khi nộp.
 | `normalized/` | đầu ra `normalize` từ `exports/after` (1 440 state, 600 điểm, 4 event) |
 | `qc/before`, `qc/after` | `issues.csv`, `summary.json`, `report.html` (before 21 flag, after 7 flag) |
 | `qc/review_log.csv` | log review chính thức của An (B): 23 dòng, c1/c1r/c2r/c3 |
-| `qc/agreement.json`, `qc/qc_summary.json` | đồng thuận c1 vs c1-r2 (state 0 lệch, landmark 0 lỗi, event F1 1,0); QC before Rework (batch) → after Hold (checklist chưa đủ) |
-| `qc/qc_form.csv` | bản gốc của An: 54 dòng, 34 pass, 2 n/a; 18 dòng c2/c2r chờ Quân |
+| `qc/agreement.json`, `qc/qc_summary.json` | đồng thuận c1 vs c1-r2 (state 0 lệch, landmark 0 lỗi, event F1 1,0); QC before Rework (batch) → after Release |
+| `qc/qc_form.csv` | phiếu QC 54/54 dòng: An điền c1/c1r/c3/c3r, Quân điền c2/c2r (An gán c2 nên không tự QC) |
 | `qc/qc_input_before.yaml`, `qc/qc_input_after.yaml` | đầu vào lệnh `qc` (mẫu số và lỗi xác nhận theo tầng; Quân điền) |
 | `report.md` | báo cáo ca khó, số liệu trước/sau, phân xử, hạn chế, Bonus B |
 | `bonus/` | Bonus B Temporal (Loan, PR #1 đã merge): checker `X_STATE_FLICKER`, `X_EVENT_GAP_SPLIT`, test (29), đánh giá tổng hợp; `results/team_after/` = kết quả trên dữ liệu nhóm (0 flag) + rà độc lập c2/c3 |

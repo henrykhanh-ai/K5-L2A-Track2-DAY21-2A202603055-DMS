@@ -13,9 +13,9 @@ permission_ok: true
 reference_ok: true
 guideline_ok: true
 coverage_ok: true
-review_complete: false
+review_complete: true
 notes:
-  - "QC form received: 18 c2/c2r checklist rows pending independent reviewer. A8 permission confirmation remains pending owner verification."
+  - "QC form complete: 54/54 rows filled (pass or n/a); c2/c2r rows by independent reviewer Quân; A7 c1 updated after T24 fixes (coord_errors=0)."
   - "All 7 after-check flags have reviewer decisions in qc/review_log.csv; 0 are confirmed label errors."
   - "B_events denominator is 3 clips x 3 event classes, held constant before and after."
   - "Khánh's final 20:20 c1 ZIPs are normalized and checked: eye_right 140-147 is open, eyes_closed_event 140-143 is false, and landmark point 34 at f00024 is adjusted. All 7 after-check flags have reviewer decisions; 0 confirmed label errors."
