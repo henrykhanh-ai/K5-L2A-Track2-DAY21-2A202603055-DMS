@@ -1,0 +1,430 @@
+{
+  "metrics": {
+    "scope": "SYNTHETIC label-level cases; not group data",
+    "cases": 21,
+    "stress_clips": 0,
+    "dbl_gap_min": 1,
+    "seed": 21,
+    "overall": {
+      "TP": 10,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "by_rule": {
+      "X_EVENT_GAP_SPLIT": {
+        "TP": 5,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "X_STATE_FLICKER": {
+        "TP": 5,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "baseline_detects_expected_intervals": "3/10"
+  },
+  "cases": [
+    {
+      "case": "P1_split_2frame_half",
+      "note": "15+2 half+14: pieces 15,14 <16 but merged 31>=16 (baseline silent)",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          60
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          60
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P2_split_1frame_open",
+      "note": "15 + 1 open + 25: first piece 15 fails, merged 41",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          70
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          70
+        ]
+      ],
+      "baseline_flags": [
+        [
+          "EVENT_STATE_CONFLICT",
+          "eyes_closed_event",
+          46,
+          70
+        ]
+      ],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P3_split_gap_equals_tol",
+      "note": "15 + 3 + 15 = 33 merged, gap == tolerance 3",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          62
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "eyes_closed_event",
+          30,
+          62
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P4_flicker_mouth",
+      "note": "closed x2 talk closed: 2-frame jump",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          40,
+          41
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "mouth",
+          40,
+          41
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P5_flicker_gaze_1frame",
+      "note": "road mirror road: 1 frame",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "gaze",
+          50,
+          50
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "gaze",
+          50,
+          50
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P6_flicker_head",
+      "note": "front left front",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "head",
+          70,
+          71
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "head",
+          70,
+          71
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P7_yawn_split_1frame",
+      "note": "29+1+26 yawn: pieces 29 and 26 < 30, merged 56 >= 30; flicker suppressed (already explained by split)",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "yawn_event",
+          20,
+          75
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "yawn_event",
+          20,
+          75
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P8_phone_split_2frame",
+      "note": "31 piece is effective, 8 piece is not; merged 41",
+      "expected": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "phone_event",
+          10,
+          50
+        ]
+      ],
+      "predicted": [
+        [
+          "X_EVENT_GAP_SPLIT",
+          "phone_event",
+          10,
+          50
+        ]
+      ],
+      "baseline_flags": [
+        [
+          "EVENT_STATE_CONFLICT",
+          "phone_event",
+          10,
+          40
+        ]
+      ],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N1_blink_4frame",
+      "note": "4-frame blink, both sides open: >=3 frames is not a flicker (§4.2 example)",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N2_valid_event_16",
+      "note": "16 closed frames, event true: valid",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N3_gap_longer_than_tol",
+      "note": "gap 5 > tol 3: real interruption, not flagged",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N4_gap_is_unknown",
+      "note": "gap frames unknown/blur: guideline forbids bridging across unknown",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N5_gap_is_outside",
+      "note": "gap frames outside: never bridged",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P9_bridged_event_state_flicker",
+      "note": "event=true across a 2-frame half gap: no GAP_SPLIT (baseline EVENT_STATE_CONFLICT owns the event side), the state flicker itself is still reported",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "eye",
+          45,
+          46
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "eye",
+          45,
+          46
+        ]
+      ],
+      "baseline_flags": [
+        [
+          "EVENT_STATE_CONFLICT",
+          "eyes_closed_event",
+          45,
+          46
+        ]
+      ],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "P10_both_pieces_valid_flicker_only",
+      "note": "21+2+23: each piece meets >0.5 s so no GAP_SPLIT; the 2-frame half is still a state flicker",
+      "expected": [
+        [
+          "X_STATE_FLICKER",
+          "eye",
+          51,
+          52
+        ]
+      ],
+      "predicted": [
+        [
+          "X_STATE_FLICKER",
+          "eye",
+          51,
+          52
+        ]
+      ],
+      "baseline_flags": [],
+      "TP": 1,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N8_clip_start_not_sandwiched",
+      "note": "value change at clip start has no left neighbour",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N9_clip_end_not_sandwiched",
+      "note": "value change at clip end has no right neighbour",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N10_flicker_into_unknown",
+      "note": "unknown with a reason is not a definite jump",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N11_run_of_4",
+      "note": "4 frames >= MAX_FLICKER+1: plausible real action",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N12_followed_by_outside",
+      "note": "right neighbour is outside -> not sandwiched",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    },
+    {
+      "case": "N13_changes_into_other_value",
+      "note": "closed talk yawn closed: neighbours differ across the run; run is 'talk' 1 frame then 'yawn' 1 frame; sandwich needs the SAME value both sides of one run",
+      "expected": [],
+      "predicted": [],
+      "baseline_flags": [],
+      "TP": 0,
+      "FP": [],
+      "FN": [],
+      "runner_exit": 0
+    }
+  ]
+}
