@@ -1,0 +1,20 @@
+layers:
+  - name: A_state_frames
+    sample_n: 1432
+    confirmed_errors: 50
+  - name: A_landmark_points
+    sample_n: 600
+    confirmed_errors: 200
+  - name: B_events
+    sample_n: 9
+    confirmed_errors: 4
+    critical_unresolved: 0
+permission_ok: true
+reference_ok: true
+guideline_ok: true
+coverage_ok: true
+review_complete: true
+notes:
+  - "Counts are measured at the layer's sample unit: 50 affected state frames (42 original plus 8 frames in the T24 eye_right disagreement); c2 frames 376-399 gaze=other were accepted and are not counted as errors; 4 BAD_GROUP images x 50 points; 4 unique event causes after collapsing duplicate flags."
+  - "B_events denominator is 3 clips x 3 event classes, held constant before and after."
+  - "T24 adjudication is complete; the corrected c1-r2 landmarks and Khánh's final 20:20 c1 after exports are included. The 140-143 eyes_closed_event disagreement is resolved."

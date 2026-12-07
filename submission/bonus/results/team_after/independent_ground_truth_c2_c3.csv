@@ -1,0 +1,5 @@
+clip_id,kind,field,frame_start,frame_end,reviewer,evidence_ref,reason
+g01-c3,none,eye,12,34,Khánh,video g01-c3 (gói nhóm) f12-34,"rà phạm vi 12-34: 14 half, 15-29 closed, 30-32 half khớp nhãn; không có frame mở lại giữa 15-29; 0 flicker/gap_split"
+g01-c2,none,eye,329,342,Khánh,video g01-c2 (gói nhóm) f329-342,"rà phạm vi 329-342: 331-333 half, 334-337 closed, 338-340 half khớp nhãn; 0 flicker/gap_split"
+g01-c2,none,gaze,262,300,Khánh,video g01-c2 (gói nhóm) f262-300,"rà phạm vi 262-300: điện thoại 267-295 khớp nhãn phone; 0 gap_split"
+g01-c2,none,gaze,372,403,Khánh,video g01-c2 (gói nhóm) f372-403,"rà phạm vi 372-403: không có flicker/gap_split. Ghi chú riêng (không thuộc Bonus B): nghi vấn gaze 376-399 đã trao đổi với người gán c2; xem ở độ phân giải đầy đủ thấy tròng đen dịch xuống 24 frame rồi trở về ở 400 -> giữ gaze=other + ambiguous_action"
